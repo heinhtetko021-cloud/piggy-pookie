@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memory World (Premium ✨)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-pink">
+
+    <div id="login-screen" class="card animate-fade">
+        <h2>✨ Couple Login (Premium) ✨</h2>
+        <div class="input-group">
+            <input type="email" id="login-email" placeholder="Enter Email Address">
+            <input type="password" id="login-password" placeholder="Enter Password">
+        </div>
+        <button id="btn-login" class="btn-main">Enter Our World</button>
+    </div>
+
+    <div id="main-dashboard" class="dashboard-container hidden animate-fade">
+        
+        <header class="main-header">
+            <div class="theme-selector">
+                <span>✨ Premium Themes: </span>
+                <button onclick="changeTheme('theme-pink')" class="dot-pink" title="Pink Sweet"></button>
+                <button onclick="changeTheme('theme-dark')" class="dot-dark" title="Midnight Love"></button>
+                <button onclick="changeTheme('theme-gold')" class="dot-gold" title="Luxury Gold"></button>
+            </div>
+            <h1 id="couple-names">👑 Prince & Princess 👑</h1>
+            <div class="countdown-section">
+                <p id="anni-countdown">Days until Anniversary: <span id="days-left">0</span> Days Left</p>
+            </div>
+        </header>
+
+        <div class="card premium-counter-card">
+            <h3>⏳ Time Spent Together</h3>
+            <div id="live-love-counter" class="counter-display">
+                Loading counter...
+            </div>
+        </div>
+
+        <div class="grid-layout">
+            <div class="card">
+                <div class="pet-emoji" id="pet-emoji">🐱</div>
+                <p id="pet-status-text">Happy and chilling</p>
+                <div class="button-row">
+                    <button id="btn-feed" class="btn-sub">🍖 Feed Pet</button>
+                    <button id="btn-ping" class="btn-main">❤️ Ping Love</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📅 Our Special Dates</h3>
+                <div class="dates-info">
+                    <p>💑 Anniversary: <span id="view-anni">-</span></p>
+                    <p>🎂 My Birthday: <span id="view-my-bday">-</span></p>
+                    <p>🎂 Partner's Birthday: <span id="view-partner-bday">-</span></p>
+                </div>
+                <button id="btn-edit-settings" class="btn-link">Edit Profiles & Dates</button>
+            </div>
+        </div>
+
+        <div class="grid-layout">
+            <div class="card mood-card">
+                <h3>📊 Our Current Moods</h3>
+                <div class="mood-selectors">
+                    <div class="mood-block">
+                        <label id="my-mood-label">My Mood:</label>
+                        <select id="select-my-mood" class="premium-select">
+                            <option value="😊">😊 Happy</option>
+                            <option value="💖">💖 Madly In Love</option>
+                            <option value="🥺">🥺 Missing You</option>
+                            <option value="😴">😴 Tired / Sleepy</option>
+                            <option value="🍕">🍕 Hungry</option>
+                            <option value="😤">😤 Grumpy</option>
+                        </select>
+                    </div>
+                    <div class="mood-block">
+                        <label id="partner-mood-label">Partner's Mood:</label>
+                        <select id="select-partner-mood" class="premium-select">
+                            <option value="😊">😊 Happy</option>
+                            <option value="💖">💖 Madly In Love</option>
+                            <option value="🥺">🥺 Missing You</option>
+                            <option value="😴">😴 Tired / Sleepy</option>
+                            <option value="🍕">🍕 Hungry</option>
+                            <option value="😤">😤 Grumpy</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="mood-status-match" class="mood-match-alert">
+                    Select moods to see your status!
+                </div>
+            </div>
+
+            <div class="card bucket-card">
+                <h3>🗺️ Our Future Bucket List</h3>
+                <div class="bucket-input-row">
+                    <input type="text" id="input-bucket-item" placeholder="Add a new dream trip or goal...">
+                    <button id="btn-add-bucket" class="btn-main-inline">+</button>
+                </div>
+                <ul id="bucket-list-container" class="bucket-list"></ul>
+            </div>
+        </div>
+
+        <div class="card letter-card">
+            <h3>💌 Love Letter Box</h3>
+            <div class="letter-input-zone">
+                <textarea id="input-letter" placeholder="Leave a sweet note for your partner here..."></textarea>
+                <button id="btn-send-letter" class="btn-main">Leave Note</button>
+            </div>
+            <div id="letter-display-zone" class="letter-display-zone"></div>
+        </div>
+
+        <div class="card gallery-card">
+            <h3>📸 Our Memory Gallery</h3>
+            <div class="upload-zone">
+                <input type="file" id="image-uploader" accept="image/*">
+                <label for="image-uploader" class="btn-sub">🖼️ Upload New Photo</label>
+            </div>
+            <div id="photo-gallery" class="photo-gallery"></div>
+        </div>
+
+    </div> 
+
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content card">
+            <h3>⚙️ Profile & Date Settings</h3>
+            <input type="text" id="input-my-nickname" placeholder="Your Nickname">
+            <input type="text" id="input-partner-nickname" placeholder="Partner's Nickname">
+            
+            <label>💑 Relationship Start Date (Anniversary):</label>
+            <input type="date" id="input-anni-date">
+
+            <label>🎂 Your Birthday:</label>
+            <input type="date" id="input-my-bday">
+
+            <label>🎂 Partner's Birthday:</label>
+            <input type="date" id="input-partner-bday">
+
+            <div class="button-row" style="margin-top: 15px;">
+                <button id="btn-save-settings" class="btn-main">Save Configuration</button>
+                <button onclick="document.getElementById('settings-modal').classList.add('hidden')" class="btn-sub">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

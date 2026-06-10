@@ -1,0 +1,398 @@
+/* style.css */
+:root {
+    --transition-speed: 0.4s;
+}
+
+/* 🎨 PREMIUM THEMES CONFIGURATION */
+body.theme-pink {
+    --primary-color: #ff4d6d;
+    --primary-hover: #c9184a;
+    --bg-color: #fff5f5;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+}
+
+body.theme-dark {
+    --primary-color: #bb86fc;
+    --primary-hover: #9c27b0;
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #ffffff;
+}
+
+body.theme-gold {
+    --primary-color: #d4af37;
+    --primary-hover: #aa8c2c;
+    --bg-color: #1a1a1a;
+    --card-bg: #2a2a2a;
+    --text-color: #f1f1f1;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0; 
+    padding: 20px;
+    display: flex; 
+    flex-direction: column; /* 💡 Dashboard UI အပေါ်အောက် တန်းစီသွားစေရန် Column ပြောင်းလဲခြင်း */
+    justify-content: flex-start; /* Login Screen ရော Dashboard ပါ သဘာဝကျကျ အပေါ်ကစတင်ရန် */
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* 🧱 CARDS & UTILITIES */
+.card {
+    background: var(--card-bg);
+    padding: 25px; 
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    width: 100%; /* ကတ်ပြားများ Grid အတွင်း အပြည့်ဝင်ဆံ့စေရန် */
+    box-sizing: border-box;
+    transition: background-color var(--transition-speed), transform 0.3s ease;
+}
+
+.hidden { display: none !important; }
+
+/* 🤝 BUTTON ROW SYSTEM */
+.button-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+/* 🎨 Theme Selector Buttons */
+.theme-selector {
+    margin-bottom: 15px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.theme-selector button {
+    width: 22px; height: 22px; border-radius: 50%; padding: 0; margin: 0 6px;
+    border: 2px solid white; cursor: pointer; display: inline-block;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+.theme-selector button:hover {
+    transform: scale(1.2);
+}
+.dot-pink { background-color: #ff4d6d; }
+.dot-dark { background-color: #bb86fc; }
+.dot-gold { background-color: #d4af37; }
+
+/* ⏳ Premium Counter Layout */
+.premium-counter-card {
+    text-align: center;
+    background: linear-gradient(135deg, var(--card-bg), var(--bg-color));
+    border: 1px solid var(--primary-color);
+}
+.counter-display {
+    font-size: 22px; font-weight: bold; color: var(--primary-color);
+    letter-spacing: 1px; margin-top: 10px;
+}
+
+/* 📅 Special Dates Info */
+.dates-info p {
+    margin: 8px 0;
+    font-size: 15px;
+}
+.dates-info span {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* 💌 Love Letter Box */
+textarea {
+    width: 100%; height: 90px; padding: 12px; border-radius: 12px;
+    border: 2px solid var(--primary-color); background: var(--bg-color);
+    color: var(--text-color); box-sizing: border-box; resize: none;
+    font-family: inherit;
+}
+.letter-input-zone button {
+    margin-top: 10px;
+}
+.letter-display-zone {
+    margin-top: 15px; padding: 15px; border-radius: 12px;
+    background: rgba(128, 128, 128, 0.08);
+    border-left: 4px solid var(--primary-color);
+    font-style: italic; min-height: 40px;
+    line-height: 1.5;
+}
+
+/* 📱 Dashboard UI Layout */
+#login-screen {
+    max-width: 400px;
+    margin-top: 10vh; /* မျက်နှာပြင်အလယ်နားတွင် ပေါ်စေရန် */
+}
+.dashboard-container { width: 100%; max-width: 850px; display: flex; flex-direction: column; }
+.main-header { text-align: center; margin-bottom: 20px; margin-top: 10px; }
+.main-header h1 { color: var(--primary-color); font-size: 32px; margin-bottom: 5px; }
+.grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }
+
+@media (max-width: 650px) { 
+    .grid-layout { grid-template-columns: 1fr; gap: 0px; } 
+    .mood-selectors { grid-template-columns: 1fr !important; }
+}
+
+input[type="text"], input[type="email"], input[type="password"], input[type="date"] {
+    width: 100%; padding: 12px; margin: 10px 0;
+    border: 2px solid var(--primary-color); border-radius: 12px;
+    background: var(--bg-color); color: var(--text-color); box-sizing: border-box;
+    font-family: inherit;
+}
+
+/* --- 💎 1. MAIN BUTTON (Premium Glowing Gradient Style) --- */
+button.btn-main { 
+    background: linear-gradient(135deg, var(--primary-color), #ff758f); 
+    color: white; 
+    width: 100%; 
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.5px;
+    box-sizing: border-box;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+button.btn-main:hover { 
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary-color)); 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 77, 109, 0.35);
+}
+button.btn-main:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 10px rgba(255, 77, 109, 0.15);
+}
+
+/* --- 💎 2. SUB BUTTON (Elegant Soft Glass Style) --- */
+button.btn-sub { 
+    background: rgba(128, 128, 128, 0.08); 
+    color: var(--text-color); 
+    width: 100%;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1px solid rgba(128, 128, 128, 0.15);
+    border-radius: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+button.btn-sub:hover { 
+    background: rgba(128, 128, 128, 0.15); 
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+/* --- 💎 3. LINK BUTTON (Sophisticated Text Action Underline) --- */
+button.btn-link { 
+    background: none; 
+    border: none;
+    color: var(--primary-color); 
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none; 
+    position: relative;
+    padding: 4px 0;
+    display: inline-block;
+    transition: color 0.3s ease;
+    margin-top: 10px;
+}
+button.btn-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+}
+button.btn-link:hover {
+    color: var(--primary-hover);
+}
+button.btn-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* 📸 Photo Gallery Layout */
+.photo-gallery { 
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
+    gap: 15px; 
+    margin-top: 20px; 
+    width: 100%;
+}
+.gallery-item { 
+    width: 100%; 
+    height: 200px; /* Dashboard ကြည့်ကောင်းစေရန် ပုံသေ အမြင့်သတ်မှတ်ခြင်း */
+    border-radius: 16px; 
+    object-fit: cover; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    background: rgba(128, 128, 128, 0.05); 
+    transition: transform 0.3s ease;
+}
+.gallery-item:hover {
+    transform: scale(1.03);
+}
+.upload-zone {
+    text-align: center;
+}
+.upload-zone input[type="file"] { display: none; }
+
+/* 🪟 MODAL LAYER OVERLAY */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6); display: flex; justify-content: center; align-items: center;
+    backdrop-filter: blur(4px);
+    z-index: 999;
+}
+.modal-content {
+    max-width: 450px;
+    width: 90%;
+}
+
+/* --- PREMIUM THEME HOOKS FOR NEW FEATURES --- */
+.premium-select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid var(--primary-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: 14px;
+    margin-top: 5px;
+    cursor: pointer;
+}
+.mood-selectors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+.mood-match-alert {
+    text-align: center;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(128, 128, 128, 0.08);
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--primary-color);
+    border: 1px dashed var(--primary-color);
+}
+
+/* --- BUCKET LIST STYLING & PREMIUM INLINE BUTTON --- */
+.bucket-input-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+/* --- 💎 4. INLINE MAIN BUTTON (Bucket List Add + Button) --- */
+.btn-main-inline {
+    background: linear-gradient(135deg, var(--primary-color), #ff758f); 
+    color: white; 
+    border: none; 
+    border-radius: 12px; 
+    width: 48px; 
+    height: 48px; 
+    font-size: 22px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(255, 77, 109, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+}
+.btn-main-inline:hover { 
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary-color)); 
+    transform: scale(1.05) rotate(90deg); 
+    box-shadow: 0 6px 15px rgba(255, 77, 109, 0.3);
+}
+
+.bucket-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+/* Scrollbar အား လှပအောင် ပြင်ဆင်ခြင်း */
+.bucket-list::-webkit-scrollbar {
+    width: 6px;
+}
+.bucket-list::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 128, 0.3);
+    border-radius: 10px;
+}
+
+.bucket-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 6px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+}
+.bucket-item.completed span {
+    text-decoration: line-through;
+    opacity: 0.6;
+    color: var(--primary-color);
+}
+.bucket-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+/* --- 💎 5. DELETE BUTTON (Soft Red Glow Style) --- */
+.btn-delete-task {
+    background: rgba(255, 77, 77, 0.1);
+    border: none;
+    color: #ff4d4d;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+.btn-delete-task:hover {
+    background: #ff4d4d;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* 🎬 Animations */
+.animate-fade { animation: fadeIn 0.5s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+.pet-emoji { font-size: 80px; cursor: pointer; transition: transform 0.2s; text-align: center; margin-bottom: 10px; }
+.pet-emoji:active { transform: scale(1.2); }
